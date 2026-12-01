@@ -135,8 +135,6 @@ GEM
       activesupport (>= 3.0.0)
       uniform_notifier (~> 1.11)
     byebug (12.0.0)
-    bzip2-ffi (1.1.1)
-      ffi (~> 1.0)
     capistrano (3.20.1)
       airbrussh (>= 1.0.0)
       i18n
@@ -270,7 +268,8 @@ GEM
       concurrent-ruby (~> 1.1)
       webrick (~> 1.7)
       websocket-driver (~> 0.7)
-    ffi (1.16.3)
+    ffi (1.17.4-arm-linux-gnu)
+    ffi (1.17.4-x86_64-linux-gnu)
     flay (2.14.2)
       erubi (~> 1.10)
       path_expander (~> 2.0)
@@ -538,6 +537,7 @@ GEM
       logger
       prism (>= 1.6.0)
       tsort
+    rbzip2 (0.3.0)
     rdoc (8.1.0)
       erb
       prism (>= 1.6.0)
@@ -726,7 +726,6 @@ DEPENDENCIES
   bootstrap-sass-extras
   bullet
   byebug
-  bzip2-ffi
   capistrano (>= 3)
   capistrano-bundler
   capistrano-passenger
@@ -773,6 +772,7 @@ DEPENDENCIES
   rails-controller-testing
   rake
   raphael-rails
+  rbzip2
   rexml
   rspec-rails
   rubocop-govuk
@@ -789,4 +789,4 @@ DEPENDENCIES
   yaml_db
 
 BUNDLED WITH
-   2.7.2
+  4.0.20

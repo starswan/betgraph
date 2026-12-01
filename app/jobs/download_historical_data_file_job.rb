@@ -1,6 +1,6 @@
 #
 # $Id$
-#
+
 class DownloadHistoricalDataFileJob < BetfairJob
   queue_priority PRIORITY_DOWNLOAD_HISTORIC_DATA
 
@@ -8,17 +8,15 @@ class DownloadHistoricalDataFileJob < BetfairJob
   # so retry if that happens
   # once these retries are exhausted, it falls back to the ActiveJob error cycle which crashes and restarts
   # square the timeout to create a fallback
-  retry_on Bzip2::FFI::Error::MagicDataError, wait: :polynomially_longer, attempts: 20
+  # retry_on Bzip2::FFI::Error::MagicDataError, wait: :polynomially_longer, attempts: 20
   retry_on HTTPClient::ReceiveTimeoutError, wait: :polynomially_longer, attempts: 20
   retry_on JSON::ParserError, wait: :polynomially_longer, attempts: 20
 
   def perform(filename)
     data = Enumerator.new do |yielder|
-      Bzip2::FFI::Reader.open(StringIO.new(bc.download_file(filename))) do |reader|
-        while (buffer = reader.read(8192))
-          yielder << buffer
-        end
-      end
+      bzdata = bc.download_file(filename)
+      io = RBzip2.default_adapter::Decompressor.new StringIO.new(bzdata)
+      yielder << io.read
     end
 
     event_id = filename.split("/")[-2]
