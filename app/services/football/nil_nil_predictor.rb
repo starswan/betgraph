@@ -28,12 +28,15 @@ module Football
 
           home_total.present? && away_total.present? && home_total + away_total <= thresh_value
         end
-        interesting_matches.map do |match|
+        interesting_matches.select { |m| m.result.present? || m.kickofftime > Time.zone.now }.map do |match|
           home_total = team_id_to_match_id_to_totals.fetch(match.hometeam.id).fetch(match.id)
           away_total = team_id_to_match_id_to_totals.fetch(match.awayteam.id).fetch(match.id)
           total_goals = home_total + away_total
-          match.result
-          display_value = thresh_value - total_goals
+          display_value = if match.result.present?
+                            thresh_value - total_goals
+                          else
+                            total_goals - thresh_value
+                          end
           #   if current_season
           #     if result
           #       display_value = thresh_value - total_goals
