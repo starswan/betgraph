@@ -81,10 +81,11 @@ module Football
             @results << [match, display_value]
           elsif match.kickofftime > Time.zone.now
             # display_value = total_goals - thresh_value
+            disp_value = -display_value
             # if display_value < 8
-            if display_value > -8
-              @rightarray << view_context.fixture_display(match, -display_value)
-              @fixtures << [match, -display_value]
+            if disp_value < 8
+              @rightarray << view_context.fixture_display(match, disp_value)
+              @fixtures << [match, disp_value]
             end
           end
         else
