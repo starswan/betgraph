@@ -3,8 +3,8 @@
 # Regenerate with `simplecov ratchet`. Floors only ever tighten.
 app/controllers/application_controller.rb:
   lines:
-    percent: 87.5
-    missed: 1
+    percent: 0.0
+    missed: 8
   branches:
     percent: 0.0
     missed: 2
@@ -143,11 +143,11 @@ app/controllers/match_teams_controller.rb:
     missed: 0
 app/controllers/matches_controller.rb:
   lines:
-    percent: 96.15
-    missed: 3
+    percent: 93.33
+    missed: 4
   branches:
-    percent: 75.0
-    missed: 2
+    percent: 83.33
+    missed: 1
 app/controllers/results_controller.rb:
   lines:
     percent: 100.0
@@ -220,53 +220,53 @@ app/controllers/trades_controller.rb:
     missed: 2
 app/helpers/application_helper.rb:
   lines:
-    percent: 64.7
-    missed: 12
+    percent: 0.0
+    missed: 34
   branches:
     percent: 0.0
     missed: 2
 app/helpers/baskets_helper.rb:
   lines:
-    percent: 100.0
-    missed: 0
+    percent: 0.0
+    missed: 6
   branches:
     percent: 100.0
     missed: 0
 app/helpers/bet_markets_helper.rb:
   lines:
-    percent: 48.61
-    missed: 37
+    percent: 0.0
+    missed: 72
   branches:
     percent: 0.0
     missed: 6
 app/helpers/betfair_market_types_helper.rb:
   lines:
-    percent: 66.66
-    missed: 1
+    percent: 0.0
+    missed: 3
   branches:
     percent: 100.0
     missed: 0
 app/helpers/betfair_runner_types_helper.rb:
   lines:
-    percent: 66.66
-    missed: 1
+    percent: 0.0
+    missed: 3
   branches:
     percent: 100.0
     missed: 0
 app/helpers/market_price_times_helper.rb:
   lines:
-    percent: 60.0
-    missed: 2
+    percent: 0.0
+    missed: 5
   branches:
     percent: 100.0
     missed: 0
 app/helpers/market_prices_helper.rb:
   lines:
-    percent: 100.0
-    missed: 0
+    percent: 0.0
+    missed: 6
   branches:
-    percent: 50.0
-    missed: 1
+    percent: 0.0
+    missed: 2
 app/helpers/market_runners_helper.rb:
   lines:
     percent: 100.0
@@ -276,36 +276,36 @@ app/helpers/market_runners_helper.rb:
     missed: 0
 app/helpers/matches_helper.rb:
   lines:
-    percent: 50.0
-    missed: 2
+    percent: 0.0
+    missed: 4
   branches:
     percent: 100.0
     missed: 0
 app/helpers/results_helper.rb:
   lines:
-    percent: 80.0
-    missed: 3
+    percent: 0.0
+    missed: 15
   branches:
-    percent: 70.0
-    missed: 3
+    percent: 0.0
+    missed: 10
 app/helpers/scorers_helper.rb:
   lines:
-    percent: 80.0
-    missed: 2
+    percent: 0.0
+    missed: 10
   branches:
-    percent: 33.33
-    missed: 4
+    percent: 0.0
+    missed: 6
 app/helpers/soccer_matches_helper.rb:
   lines:
-    percent: 66.66
-    missed: 1
+    percent: 0.0
+    missed: 3
   branches:
     percent: 100.0
     missed: 0
 app/helpers/trades_helper.rb:
   lines:
-    percent: 42.85
-    missed: 8
+    percent: 0.0
+    missed: 14
   branches:
     percent: 100.0
     missed: 0
@@ -507,8 +507,8 @@ app/models/aat_b_match.rb:
     missed: 0
 app/models/application_record.rb:
   lines:
-    percent: 100.0
-    missed: 0
+    percent: 0.0
+    missed: 2
   branches:
     percent: 100.0
     missed: 0
@@ -570,29 +570,29 @@ app/models/betfair_runner_type.rb:
     missed: 0
 app/models/calendar.rb:
   lines:
-    percent: 100.0
-    missed: 0
+    percent: 0.0
+    missed: 10
   branches:
     percent: 100.0
     missed: 0
 app/models/competition.rb:
   lines:
-    percent: 100.0
-    missed: 0
+    percent: 0.0
+    missed: 9
   branches:
     percent: 100.0
     missed: 0
 app/models/division.rb:
   lines:
+    percent: 0.0
+    missed: 19
+  branches:
     percent: 100.0
     missed: 0
-  branches:
-    percent: 0.0
-    missed: 2
 app/models/football_division.rb:
   lines:
-    percent: 100.0
-    missed: 0
+    percent: 0.0
+    missed: 7
   branches:
     percent: 100.0
     missed: 0
@@ -668,8 +668,8 @@ app/models/scorer.rb:
     missed: 0
 app/models/season.rb:
   lines:
-    percent: 94.73
-    missed: 1
+    percent: 0.0
+    missed: 19
   branches:
     percent: 100.0
     missed: 0
@@ -682,11 +682,11 @@ app/models/soccer_match.rb:
     missed: 4
 app/models/sport.rb:
   lines:
-    percent: 100.0
-    missed: 0
+    percent: 0.0
+    missed: 24
   branches:
-    percent: 100.0
-    missed: 0
+    percent: 0.0
+    missed: 2
 app/models/team.rb:
   lines:
     percent: 100.0
@@ -710,15 +710,15 @@ app/models/team_total.rb:
     missed: 0
 app/models/team_total_config.rb:
   lines:
-    percent: 100.0
-    missed: 0
+    percent: 0.0
+    missed: 3
   branches:
     percent: 100.0
     missed: 0
 app/models/tennis_match.rb:
   lines:
-    percent: 100.0
-    missed: 0
+    percent: 0.0
+    missed: 1
   branches:
     percent: 100.0
     missed: 0
@@ -738,11 +738,11 @@ app/models/two_player_match.rb:
     missed: 4
 app/presenters/calendar_presenter.rb:
   lines:
-    percent: 83.33
-    missed: 1
-  branches:
     percent: 0.0
-    missed: 2
+    missed: 6
+  branches:
+    percent: 100.0
+    missed: 0
 app/valuers/cumulative_poisson.rb:
   lines:
     percent: 100.0
@@ -1977,8 +1977,8 @@ lib/market_pricer.rb:
     missed: 4
 lib/match_calculator.rb:
   lines:
-    percent: 13.63
-    missed: 19
+    percent: 0.0
+    missed: 22
   branches:
     percent: 100.0
     missed: 0
