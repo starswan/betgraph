@@ -101,7 +101,9 @@ jobs:
         run: bundle exec rake spec
 
       - name: Setup db
-        run: bundle exec rake db:reset
+        env:
+          RAILS_ENV: test
+        run: bundle exec rake db:create db:schema:load
 
       - name: Cache runtimes
         uses: actions/cache@v6.1.0
