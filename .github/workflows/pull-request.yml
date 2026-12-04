@@ -100,6 +100,9 @@ jobs:
       - name: Ruby tests
         run: bundle exec rake spec
 
+      - name: Setup db
+        run: bundle exec rake db:reset
+
       - name: Cache runtimes
         uses: actions/cache@v6.1.0
         with:
