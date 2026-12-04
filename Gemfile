@@ -116,6 +116,8 @@ group :development, :test do
   gem "guard-bundler"
   gem "guard-rspec"
   gem "guard-rubocop"
+  # needed for guard
+  gem "rb-readline"
   gem "rspec-rails"
   # Access an IRB console on exception pages or by using <%= console %> in views
   # gem 'web-console', '~> 2.0'
