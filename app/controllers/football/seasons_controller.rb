@@ -110,16 +110,5 @@ module Football
         format.html
       end
     end
-
-    # GET /football_seasons/new
-    # GET /football_seasons/new.xml
-    def new
-      @season = Season.new
-
-      respond_to do |format|
-        format.html # new.html.erb
-        format.xml  { render xml: @season }
-      end
-    end
   end
 end
