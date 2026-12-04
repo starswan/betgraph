@@ -46,7 +46,7 @@ if ENV.fetch("COVERAGE", 1).to_i.positive?
     skip "app/views/divisions/fixtures/_menu.html"
 
     primary_coverage :branch
-    minimum_coverage line: 13.99, branch: 8.09
+    minimum_coverage line: 70.00, branch: 59.46
 
     formats :html, :baseline
   end
