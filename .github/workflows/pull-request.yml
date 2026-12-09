@@ -7,7 +7,7 @@ on:
 jobs:
   test:
 
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -33,6 +33,7 @@ jobs:
     env:
       RAILS_ENV: test
       RAPID_API_KEY: test
+      SECRET_KEY_BASE: "b15a85424c5fa36bf3346f380f86e62e035f6e4d2d65654509fa1c3c90a7530532bbfa3371ccfc67c0b9a1926dd5917f05eb76a588762d1fe420cdac56e1dfc1"
 
     steps:
       - name: Checkout
@@ -88,9 +89,6 @@ jobs:
       - name: Setup log directory
         run: mkdir -p log
 
-      - name: Setup test db
-        run: bundle exec rake parallel:setup
-
       - name: Cache Test Runtimes
         uses: actions/cache@v6.1.0
         with:
@@ -100,7 +98,12 @@ jobs:
             ${{ runner.os }}-spec-
 
       - name: Ruby tests
-        run: bundle exec rake parallel:spec
+        run: bundle exec rake spec
+
+      - name: Setup db
+        env:
+          RAILS_ENV: test
+        run: bundle exec rake db:create db:schema:load
 
       - name: Cache runtimes
         uses: actions/cache@v6.1.0

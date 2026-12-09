@@ -235,7 +235,7 @@ app/helpers/baskets_helper.rb:
 app/helpers/bet_markets_helper.rb:
   lines:
     percent: 0.0
-    missed: 85
+    missed: 72
   branches:
     percent: 0.0
     missed: 6
@@ -267,6 +267,13 @@ app/helpers/market_prices_helper.rb:
   branches:
     percent: 0.0
     missed: 2
+app/helpers/market_runners_helper.rb:
+  lines:
+    percent: 100.0
+    missed: 0
+  branches:
+    percent: 100.0
+    missed: 0
 app/helpers/matches_helper.rb:
   lines:
     percent: 0.0
@@ -1275,6 +1282,13 @@ app/views/football/fixtures/bet_markets/_chart.html.erb:
   branches:
     percent: 100.0
     missed: 0
+app/views/football/fixtures/bet_markets/_elm_chart.html.erb:
+  lines:
+    percent: 100.0
+    missed: 0
+  branches:
+    percent: 100.0
+    missed: 0
 app/views/football/fixtures/bet_markets/_half_time_title.html.erb:
   lines:
     percent: 100.0
@@ -1354,8 +1368,8 @@ app/views/football/tables/_league_table.html.erb:
     missed: 0
 app/views/football/tables/_menu.html.erb:
   lines:
-    percent: 100.0
-    missed: 0
+    percent: 87.5
+    missed: 1
   branches:
     percent: 100.0
     missed: 0
