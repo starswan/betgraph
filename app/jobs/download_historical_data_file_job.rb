@@ -33,6 +33,7 @@ class DownloadHistoricalDataFileJob < BetfairJob
 
 private
 
+  # RBzip2 crashes when given an invalid zip file - so throw a custom exception to allow retries
   def load_bz2(bzdata)
     logger.info "Downloaded #{bzdata.size} bytes"
     io = RBzip2.default_adapter::Decompressor.new StringIO.new(bzdata)
