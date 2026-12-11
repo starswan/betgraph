@@ -27,7 +27,7 @@ class DownloadHistoricalDataFileJob < BetfairJob
       end
     end
   rescue NoMethodError => e
-    logger.info "NoMethodError #{e.inspect} #{e.args}"
+    logger.info "NoMethodError #{e.name} #{e.args}"
     raise
   end
 
