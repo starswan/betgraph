@@ -9,15 +9,18 @@ class DownloadHistoricalDataFileJob < BetfairJob
   # once these retries are exhausted, it falls back to the ActiveJob error cycle which crashes and restarts
   # square the timeout to create a fallback
   # retry_on Bzip2::FFI::Error::MagicDataError, wait: :polynomially_longer, attempts: 20
+  # Custom error exception to allow retries for corrupt BZ2 downloads
+  class Bzip2DecodeError < StandardError
+  end
+
+  retry_on Bzip2DecodeError, wait: :polynomially_longer, attempts: 20
   retry_on HTTPClient::ReceiveTimeoutError, wait: :polynomially_longer, attempts: 20
   retry_on JSON::ParserError, wait: :polynomially_longer, attempts: 20
 
   def perform(filename)
     data = Enumerator.new do |yielder|
       bzdata = bc.download_file(filename)
-      logger.info "Downloaded #{bzdata.size} bytes"
-      io = RBzip2.default_adapter::Decompressor.new StringIO.new(bzdata)
-      yielder << io.read
+      yielder << load_bz2(bzdata)
     end
 
     event_id = filename.split("/")[-2]
@@ -26,12 +29,17 @@ class DownloadHistoricalDataFileJob < BetfairJob
         perform_with_txn(event_id, JSON.parse(line, symbolize_names: true))
       end
     end
-  rescue NoMethodError => e
-    logger.info "NoMethodError #{e.name} #{e.args}"
-    raise
   end
 
 private
+
+  def load_bz2(bzdata)
+    logger.info "Downloaded #{bzdata.size} bytes"
+    io = RBzip2.default_adapter::Decompressor.new StringIO.new(bzdata)
+    io.read
+  rescue NoMethodError
+    raise Bzip2DecodeError
+  end
 
   def perform_with_txn(event_id, line)
     timestamp = Time.zone.at(line.fetch(:pt) / 1000.0)
