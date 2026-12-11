@@ -26,6 +26,9 @@ class DownloadHistoricalDataFileJob < BetfairJob
         perform_with_txn(event_id, JSON.parse(line, symbolize_names: true))
       end
     end
+  rescue NoMethodError => e
+    logger.info "NoMethodError #{e.inspect}"
+    raise
   end
 
 private
