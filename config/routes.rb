@@ -30,9 +30,6 @@ Rails.application.routes.draw do
     resources :teams
     resources :matches, only: :index, controller: "sports/matches"
   end
-  resources :calendars, only: [] do
-    resources :seasons, only: [:new, :destroy, :edit, :create, :update]
-  end
 
   resources :teams do
     resources :team_names, except: [:update]
