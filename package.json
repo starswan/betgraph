@@ -26,7 +26,7 @@
     "elm": "elm binary side-loaded on raspberry pi"
   },
   "optionalDependencies": {
-    "elm": "^0.19.1-6"
+    "elm": "^0.19.3-0"
   },
   "scripts": {
     "build_not_really": "esbuild app/javascript/*.* --bundle --sourcemap --format=esm --outdir=app/assets/builds --public-path=/assets",
