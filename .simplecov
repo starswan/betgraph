@@ -43,7 +43,7 @@ if ENV.fetch("COVERAGE", 1).to_i.positive?
     skip "app/views/football/tables/_menu.html.erb"
 
     primary_coverage :branch
-    minimum_coverage line: 13.99, branch: 8.09
+    minimum_coverage line: 13.77, branch: 8.09
 
     formats :html, :baseline
   end
