@@ -39,11 +39,8 @@ if ENV.fetch("COVERAGE", 1).to_i.positive?
     # flakey soverage files
     skip "app/views/tables/_menu.html.erb"
     skip "app/helpers/seasons_helper.rb"
-
-    # skips for menu refactor
-    skip "app/views/seasons/_shared.html.erb"
-    skip "app/views/sports/matches/index.html.erb"
-    skip "app/views/divisions/fixtures/_menu.html"
+    skip "app/views/divisions/fixtures/_menu.html.erb"
+    skip "app/views/football/tables/_menu.html.erb"
 
     primary_coverage :branch
     minimum_coverage line: 13.99, branch: 8.09
