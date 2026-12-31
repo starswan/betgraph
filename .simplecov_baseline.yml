@@ -1352,13 +1352,6 @@ app/views/football/tables/_league_table.html.erb:
   branches:
     percent: 100.0
     missed: 0
-app/views/football/tables/_menu.html.erb:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
 app/views/football/tables/index.html.erb:
   lines:
     percent: 100.0
@@ -1793,6 +1786,13 @@ app/views/soccer_matches/show.html.erb:
   branches:
     percent: 60.0
     missed: 8
+app/views/sports/matches/index.html.erb:
+  lines:
+    percent: 3.03
+    missed: 32
+  branches:
+    percent: 100.0
+    missed: 0
 app/views/sports/show.html.erb:
   lines:
     percent: 100.0
